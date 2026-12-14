@@ -1,20 +1,31 @@
-
+//onsubmit event handling in react js 
 import React, { useState } from 'react';
 import "./App.css";
 
 const App = () => {
-  const [text, setText] = useState("");
+  const [name, setName] = useState("");
+
+  function handleSubmit() {
+    console.log("Submitted:", name);
+  }
 
   return (
     <div>
-      <input
-        type="text"
-        id="input"
-        placeholder="Enter name...."
-        onChange={(e) => setText(e.target.value)}
-      />
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit();
+        }}
+      >
+        <input
+          type="text"
+          placeholder="Enter name...."
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
 
-      <h2>Hello {text}</h2>
+        <button type="submit">Submit</button>
+      </form>
     </div>
   );
 };
